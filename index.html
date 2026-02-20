@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sorry :)</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+}
+
+/* Background Image Layer */
+body::before {
+    content: "";
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    background: url("bg.jpg") no-repeat center center/cover;
+    animation: slowZoom 20s infinite alternate ease-in-out;
+    z-index: -2;
+}
+
+/* Animated Gradient Overlay */
+body::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(0,0,0,0.6), rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+    background-size: 300% 300%;
+    animation: gradientMove 12s ease infinite;
+    z-index: -1;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    color: #ff4d4d;
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.buttons {
+    position: relative;
+    height: 80px;
+    margin-top: 30px;
+}
+
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s ease;
+}
+
+#accept {
+    background: #28a745;
+    color: white;
+    left: 30%;
+}
+
+#accept:hover {
+    transform: scale(1.1);
+}
+
+#reject {
+    background: #dc3545;
+    color: white;
+    left: 55%;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 18px;
+    color: white;
+    opacity: 0;
+    transition: 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+<h1>
+Pata hai shayad ab sorry bolna bhi thoda late lagta hoga. 💭<br><br>
+Golden time chala gaya… aur main bhi shayad thoda lost tha. ⏳🌫️<br><br>
+Par ek cheez kabhi change nahi hui — maine tum sab ko kabhi bhula nahi. 🤍✨<br><br>
+Is trip ke through main genuinely poori koshish karunga ki apni jagah aur woh connection dobara bana saku. 🌊🏔️<br><br>
+Aage se better rehne ki responsibility meri. 🤝
+</h1>
+
+<div class="buttons">
+<button id="accept">Accepted</button>
+<button id="reject">Not Interested</button>
+</div>
+
+<div class="message" id="responseMessage"></div>
+</div>
+
+<script>
+var rejectBtn = document.getElementById("reject");
+var acceptBtn = document.getElementById("accept");
+var message = document.getElementById("responseMessage");
+
+var clickCount = 0;
+
+var rejectMessages = [
+"btau k adda na kro veer ji 😒",
+"Oye itni jaldi kya hai 😅",
+"Trip se bhaag rahe ho kya? 😏",
+"Dosti me itna attitude theek nahi 😌",
+"Button pakad ke dikhao zara 😂",
+"Rishikesh bula raha hai... aur tum mana kar rahe ho? 🌊",
+"Last try tha ye... soch lo phir 👀"
+];
+
+rejectBtn.onmouseover = moveButton;
+
+rejectBtn.onclick = function() {
+
+if (clickCount < rejectMessages.length) {
+message.innerHTML = rejectMessages[clickCount];
+} else {
+message.innerHTML = "Ab bas bhi karo 😭 Accept hi kar do.";
+}
+
+message.style.opacity = "1";
+clickCount++;
+
+moveButton();
+};
+
+function moveButton() {
+var container = document.querySelector(".buttons");
+var maxX = container.clientWidth - rejectBtn.clientWidth;
+var maxY = container.clientHeight - rejectBtn.clientHeight;
+
+var randomX = Math.floor(Math.random() * maxX);
+var randomY = Math.floor(Math.random() * maxY);
+
+rejectBtn.style.left = randomX + "px";
+rejectBtn.style.top = randomY + "px";
+}
+
+acceptBtn.onclick = function() {
+message.innerHTML = "Ye hui na baat 😌✨";
+message.style.opacity = "1";
+};
+</script>
+
+</body>
+</html>
